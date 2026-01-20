@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  python-app:
+    build:
+      context: ./python-service
+      dockerfile: Dockerfile
+    container_name: python-service
+    volumes:
+      - ./python-service/app:/app
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python main.py
+
+
